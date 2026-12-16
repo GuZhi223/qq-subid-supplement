@@ -1,0 +1,41 @@
+name: Sync QQ SubID supplement
+
+on:
+  schedule:
+    - cron: '43 3,15 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sync.yml'
+      - 'scripts/**'
+      - 'tests/**'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-supplement
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Test and refresh public version hints
+        run: |
+          python3 -B -m unittest discover -s tests -v
+          python3 -B scripts/sync_qqdecoder.py
+      - name: Commit changed data only
+        run: |
+          git add -- supplemental/qqdecoder.json
+          if git diff --cached --quiet; then
+            echo 'No changes to version hints.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh QQ SubID supplement'
+          git push origin HEAD:main
