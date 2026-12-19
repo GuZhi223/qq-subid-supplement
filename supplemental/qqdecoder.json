@@ -544,6 +544,14 @@
 "537410793":{"platform":"linux","version":"3.2.36-55648","architecture":"x64"},
 "537410794":{"platform":"linux","version":"3.2.36-55648","architecture":"arm64"},
 "537410795":{"platform":"linux","version":"3.2.36-55648","architecture":"loongarch64"},
+"537410807":{"platform":"windows","version":"9.9.38-55723","architecture":"x86"},
+"537410808":{"platform":"windows","version":"9.9.38-55723","architecture":"x64"},
+"537410820":{"platform":"windows","version":"9.9.38-55723","architecture":"arm64"},
+"537410844":{"platform":"linux","version":"3.2.36-55723","architecture":"x64"},
+"537410845":{"platform":"linux","version":"3.2.36-55723","architecture":"arm64"},
+"537410846":{"platform":"linux","version":"3.2.36-55723","architecture":"loongarch64"},
 "537412625":{"platform":"mobile","version":"9.5.0.44370"},
-"537412636":{"platform":"mobile","version":"9.5.0.44370"}
+"537412636":{"platform":"mobile","version":"9.5.0.44370"},
+"537413088":{"platform":"mobile","version":"9.5.0.44475"},
+"537413127":{"platform":"mobile","version":"9.5.0.44475"}
 }
